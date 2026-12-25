@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GRID / IQ — Demonstration Guide</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {color-scheme:light} body{font-family:Segoe UI,Arial,sans-serif;color:#20354b;max-width:1060px;margin:0 auto;padding:50px 38px;line-height:1.65;background:#f4f7fb} h1{font-size:42px;line-height:1.15;color:#104e59;border-top:8px solid #168391;padding-top:28px}h2{font-size:26px;margin-top:45px;color:#104e59;border-bottom:1px solid #ccd9e4;padding-bottom:9px}table{border-collapse:collapse;width:100%;font-size:14px;background:white;margin:20px 0}td,th{text-align:left;padding:12px 15px;border-bottom:1px solid #dde5ec;vertical-align:top}th{background:#163e50;color:white}tr:nth-child(even){background:#edf3f7}pre{padding:20px;background:#152e42;color:#e5f4ff;border-radius:8px;overflow:auto}code{font-size:.94em}blockquote{border-left:4px solid #168391;background:#e7f2f4;padding:15px 25px;margin:25px 0}a{color:#126c78}#TOC{background:white;border:1px solid #dae4ea;padding:20px 30px;border-radius:10px}#TOC ul{columns:2;list-style:none;padding:0}li{margin:8px 0}@media print{body{background:white;padding:0;font-size:10pt}h1{font-size:26pt}h2{break-after:avoid;font-size:17pt}table{font-size:9pt}tr,pre,blockquote{break-inside:avoid}#TOC{display:none}}@media(max-width:700px){body{padding:20px}h1{font-size:30px}#TOC ul{columns:1}table{display:block;overflow:auto}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">GRID / IQ — Demonstration Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#grid-iq-demonstration-viva-guide" id="toc-grid-iq-demonstration-viva-guide">GRID / IQ — Demonstration
+&amp; Viva Guide</a>
+<ul>
+<li><a href="#start-here" id="toc-start-here">1. Start here</a></li>
+<li><a href="#what-to-say-in-the-first-30-seconds" id="toc-what-to-say-in-the-first-30-seconds">2. What to say in the first
+30 seconds</a></li>
+<li><a href="#read-the-screen" id="toc-read-the-screen">3. Read the
+screen</a></li>
+<li><a href="#replay-controls" id="toc-replay-controls">4. Replay
+controls</a></li>
+<li><a href="#recommended-810-minute-demonstration" id="toc-recommended-810-minute-demonstration">5. Recommended 8–10 minute
+demonstration</a></li>
+<li><a href="#verified-reference-outcomes" id="toc-verified-reference-outcomes">6. Verified reference
+outcomes</a></li>
+<li><a href="#how-the-system-works-internally" id="toc-how-the-system-works-internally">7. How the system works
+internally</a></li>
+<li><a href="#why-each-algorithm-was-chosen" id="toc-why-each-algorithm-was-chosen">8. Why each algorithm was
+chosen</a></li>
+<li><a href="#equations-and-settings-you-should-know" id="toc-equations-and-settings-you-should-know">9. Equations and
+settings you should know</a></li>
+<li><a href="#honest-limitations-and-how-to-explain-them" id="toc-honest-limitations-and-how-to-explain-them">10. Honest
+limitations and how to explain them</a></li>
+<li><a href="#likely-viva-questions" id="toc-likely-viva-questions">11.
+Likely viva questions</a></li>
+<li><a href="#rehearsal-and-troubleshooting" id="toc-rehearsal-and-troubleshooting">12. Rehearsal and
+troubleshooting</a></li>
+<li><a href="#code-map-and-verification" id="toc-code-map-and-verification">13. Code map and
+verification</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="grid-iq-demonstration-viva-guide">GRID / IQ — Demonstration
+&amp; Viva Guide</h1>
+<p>Smart Load-Shedding and Restoration System · Islamabad /
+Rawalpindi<br />
+Demonstration edition · 29 October 2026</p>
+<h2 id="start-here">1. Start here</h2>
+<p>Extract the entire ZIP before running it. Open a terminal in the
+extracted project folder (the folder containing <code>gui.py</code>).
+Use Python 3.10 or newer with Tk support.</p>
+<p><strong>Windows</strong></p>
+<pre class="text"><code>py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python gui.py</code></pre>
+<p><strong>macOS / Linux</strong></p>
+<pre class="text"><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python gui.py</code></pre>
+<p>Tk is included in many Python distributions, but some Linux
+installations require a separate <code>python3-tk</code> package. Run
+<code>python -m tkinter</code> using your selected Python to check it.
+The application is a local desktop program; it needs no API key, paid
+service or internet once dependencies are installed.</p>
+<p>The first scenario loads automatically. Maximize the window. The side
+panel starts hidden to give the diagram enough space. Enable
+<strong>Side panel</strong> to choose a different scenario, then
+<strong>Run analysis</strong> (or F5). Hide it again before presenting.
+Use a 1366 × 768 or larger display if possible.</p>
+<h2 id="what-to-say-in-the-first-30-seconds">2. What to say in the first
+30 seconds</h2>
+<blockquote>
+<p>This is an educational decision-support system for a simplified
+Islamabad and Rawalpindi electricity network. It detects the impact of
+faults, reallocates supply while checking capacities, plans repair-crew
+jobs, builds a rotating load-shedding timetable, and explores additional
+failures. Different algorithms solve different subproblems. The
+demonstration replays those decisions so we can inspect what happened
+and why.</p>
+</blockquote>
+<p>Do not describe this as live IESCO software. The place names are
+based on real locations, but the topology, capacities, demands, road
+connections and repair times are illustrative model inputs. The original
+provenance notes remain in <code>docs/PLACES.md</code>.</p>
+<h2 id="read-the-screen">3. Read the screen</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Visual</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Square / S</td>
+<td>Supply source; card shows allocated MW / available MW</td>
+</tr>
+<tr class="even">
+<td>Triangle / T</td>
+<td>Transformer node</td>
+</tr>
+<tr class="odd">
+<td>Circle / Z</td>
+<td>Demand zone; card shows demand, priority and ON/OFF allocation</td>
+</tr>
+<tr class="even">
+<td>Diamond / D</td>
+<td>Repair-crew depot</td>
+</tr>
+<tr class="odd">
+<td>Green line</td>
+<td>Used by the allocation in this frame</td>
+</tr>
+<tr class="even">
+<td>Blue line / outline</td>
+<td>Current decision or highlighted route</td>
+</tr>
+<tr class="odd">
+<td>Red cross</td>
+<td>Failed component or connection disabled by a failed endpoint</td>
+</tr>
+<tr class="even">
+<td>Grey line / OFF zone</td>
+<td>No allocation in this frame; not necessarily physically failed</td>
+</tr>
+<tr class="odd">
+<td>Dashed backup line</td>
+<td>Normally-open backup shown for inspection or diagnostic routing</td>
+</tr>
+<tr class="even">
+<td>Amber hatch / CUT</td>
+<td>Proposed cut in the selected schedule slot</td>
+</tr>
+<tr class="odd">
+<td>Purple dotted arrows</td>
+<td>Planned crew travel on the road graph, not electricity flow</td>
+</tr>
+<tr class="even">
+<td>Small check mark</td>
+<td>Node visited during the DFS replay</td>
+</tr>
+<tr class="odd">
+<td><code>F1 28/40</code></td>
+<td>Line F1 has 28 MW allocated against a 40 MW rating</td>
+</tr>
+</tbody>
+</table>
+<p>The primary view is a <strong>schematic</strong>, arranged into six
+feeder groups. It keeps labels separated; its screen distances are not
+inputs to routing. Algorithms still use the original model coordinates.
+Tab 8 retains the geographic overview.</p>
+<p>Click a node or line to read its full details below the map.
+<strong>All ties</strong> reveals inactive backup lines; keep it off
+during the main explanation for a clean diagram. Active backup routes
+remain visible. P1/P2/P3/P4 on zone cards are priority classes:
+hospital, industrial, market and residential. <code>P1</code> as a line
+ID is a separate naming convention; inspect the object to distinguish
+them.</p>
+<h2 id="replay-controls">4. Replay controls</h2>
+<ul>
+<li><strong>Next / Back</strong>, or left/right arrow keys when focus is
+outside a text entry: move one decision.</li>
+<li><strong>Reset:</strong> return to the healthy baseline.</li>
+<li><strong>Play / Pause:</strong> advance about every 2.4 seconds.
+Pause for discussion.</li>
+<li><strong>Slider:</strong> scrub directly to another frame.</li>
+<li><strong>Jump to stage:</strong> Baseline, Detect, Restore, Dispatch,
+Schedule, Stress or Summary.</li>
+<li><strong>Export replay:</strong> save scenario, random seed,
+explanations and frame data as JSON.</li>
+<li><strong>F11:</strong> enlarge the application text. Use the ordinary
+window maximize control for full screen area.</li>
+<li><strong>Export report</strong> in the side panel: save the analysis
+report and current diagram.</li>
+</ul>
+<p>Back/Next show independent saved snapshots. They do not undo physical
+equipment actions or rerun randomized optimization. A new analysis
+builds a new replay and resets playback. The steps explain actual
+decisions and diagnostic results; this is not a low-level debugger
+showing every heap pop, GA chromosome or annealing candidate.</p>
+<h2 id="recommended-810-minute-demonstration">5. Recommended 8–10 minute
+demonstration</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Action</th>
+<th>Explanation to give</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00–0:45</td>
+<td>Show Baseline</td>
+<td>Two sources, six transformers, twelve zones, two depots; total
+demand 164 MW. Explain symbols and MW.</td>
+</tr>
+<tr class="even">
+<td>0:45–1:45</td>
+<td>Scenario 1, Detect</td>
+<td>F2 fails. Step through a few DFS visits. Reachability and capacity
+are different questions. Jump to the BFS backup checks if useful.</td>
+</tr>
+<tr class="odd">
+<td>1:45–3:00</td>
+<td>Jump to Restore</td>
+<td>Step through hospital allocations first. Read one UCS route, its
+cost and MW. Back once, then Next to demonstrate repeatable visual
+changes.</td>
+</tr>
+<tr class="even">
+<td>3:00–4:00</td>
+<td>Jump to Dispatch</td>
+<td>Purple path shows crew travel. Read arrival and finish times.
+Explain that jobs are planned, not already repaired. Open the Crews tab
+for the timeline.</td>
+</tr>
+<tr class="odd">
+<td>4:00–5:00</td>
+<td>Open Shedding / Schedule</td>
+<td>Show the original CSP timetable beside its annealed version. Explain
+fairness and switching tradeoffs. Step through two schedule slots.</td>
+</tr>
+<tr class="even">
+<td>5:00–6:00</td>
+<td>Choose Scenario 2, rerun</td>
+<td>A failed transformer can isolate a zone even when there is enough
+aggregate supply elsewhere. Highlight Z12.</td>
+</tr>
+<tr class="odd">
+<td>6:00–7:00</td>
+<td>Choose Scenario 3, rerun</td>
+<td>No physical component has failed, but available generation is lower.
+Show capacity shortage and rotating cuts.</td>
+</tr>
+<tr class="even">
+<td>7:00–8:00</td>
+<td>Jump to Stress, then Summary</td>
+<td>Explain adversary versus planner, hypothetical faults, alpha-beta
+pruning, then return to the actual plan.</td>
+</tr>
+<tr class="odd">
+<td>8:00–10:00</td>
+<td>Benchmark / questions</td>
+<td>Run the benchmark if time permits. Discuss measured results and
+model limitations, not a universal “best algorithm.”</td>
+</tr>
+</tbody>
+</table>
+<p>For a five-minute demonstration, use Scenario 1 throughout and jump
+between stages. For a longer demonstration, finish with Scenario 5
+(multiple faults). Do not spend the whole session clicking every DFS
+frame.</p>
+<h2 id="verified-reference-outcomes">6. Verified reference outcomes</h2>
+<p>These are the current code’s seed-42 restoration allocations, before
+any physical repairs. They are useful rehearsal checkpoints.
+GA/annealing results can change with seed; do not memorize timings as
+guarantees.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Allocated / 164 MW</th>
+<th>Isolated zones</th>
+<th>Capacity-short zones</th>
+<th>Planned tie closures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1: F2 cable fault</td>
+<td>150 MW</td>
+<td>None</td>
+<td>Z10</td>
+<td>TL1, TL2, TL3</td>
+</tr>
+<tr class="even">
+<td>2: T5 transformer failure</td>
+<td>144 MW</td>
+<td>Z12</td>
+<td>None</td>
+<td>B3</td>
+</tr>
+<tr class="odd">
+<td>3: S1 reduced to 55 MW</td>
+<td>137 MW</td>
+<td>None</td>
+<td>Z10, Z9</td>
+<td>TL2, TL3, TL4, TL5</td>
+</tr>
+<tr class="even">
+<td>4: S1 unavailable</td>
+<td>88 MW</td>
+<td>None</td>
+<td>Z6, Z12, Z11, Z10, Z9</td>
+<td>TL2, TL4, TL1</td>
+</tr>
+<tr class="odd">
+<td>5: Multiple storm faults</td>
+<td>68 MW</td>
+<td>Z5, Z12, Z10</td>
+<td>Z8, Z11, Z9</td>
+<td>TL1, B3, B2, B4, TL2</td>
+</tr>
+</tbody>
+</table>
+<p>A priority-based greedy allocation can leave demand unserved even if
+total nameplate generation exceeds total demand. Local line bottlenecks
+and earlier allocations matter. These results should not be described as
+the global maximum possible supply.</p>
+<h2 id="how-the-system-works-internally">7. How the system works
+internally</h2>
+<ol type="1">
+<li><strong>Load data.</strong> <code>data/grid.json</code> describes
+nodes, power lines, backup lines and extra roads.
+<code>data/scenarios.json</code> describes failures and source
+deratings. <code>src/config.py</code> contains policy weights and
+algorithm settings.</li>
+<li><strong>Healthy reference.</strong> UCS allocates normal supply with
+backup ties closed to traversal (unavailable). This records each zone’s
+original source and path.</li>
+<li><strong>Fault impact.</strong> DFS walks healthy, normally closed
+electrical connections from working sources. The service identifies
+disconnected zones and source-overload impacts. BFS checks minimum-hop
+backup possibilities without checking capacity.</li>
+<li><strong>Restoration.</strong> Zones are processed in priority order.
+Inside a priority class, unaffected zones precede affected ones, then
+larger demands come first. UCS searches a feasible route using remaining
+source and line capacities. Successful routes reserve capacity and
+record backup closures. A failed capacity-aware search is retried
+ignoring capacity to distinguish capacity shortage from physical
+isolation.</li>
+<li><strong>Crew plan.</strong> A* supplies travel times on the separate
+road graph. GA evolves permutations of repair jobs. Each job in a
+permutation is assigned to the crew that can arrive earliest (repair
+duration for that job is the same for every crew). The score is the sum
+of weighted completion times.</li>
+<li><strong>Shedding.</strong> The restoration deficit for reachable but
+unserved zones becomes an aggregate target. A CSP chooses cut sets for
+twelve two-hour slots. Hospitals and isolated zones are excluded from
+the voluntary rotation pool. Simulated annealing tries feasible swaps to
+improve the combined fairness/switching objective.</li>
+<li><strong>Stress analysis.</strong> A four-ply game alternates extra
+failure, switch response, extra failure and response. Minimax chooses a
+worst-case branch; alpha-beta skips branches that cannot affect that
+minimax decision.</li>
+<li><strong>Presentation.</strong> The analysis runs in a background
+thread. GUI updates are delivered on Tk’s event loop. The replay
+constructs independent frames from the results and deterministic
+allocation logic. Original analysis tabs remain available for
+details.</li>
+</ol>
+<h2 id="why-each-algorithm-was-chosen">8. Why each algorithm was
+chosen</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Role and justification</th>
+<th>Important qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DFS</td>
+<td>Reachability needs a traversal, not a shortest path. Time O(V+E),
+memory O(V).</td>
+<td>BFS could also perform this task. DFS does not optimize
+restoration.</td>
+</tr>
+<tr class="even">
+<td>BFS</td>
+<td>Minimum number of edges to a backup source. Unweighted graph
+traversal is O(V+E).</td>
+<td>Minimum hops is not minimum distance, minimum switches or proof of
+sufficient MW.</td>
+</tr>
+<tr class="odd">
+<td>UCS</td>
+<td>Nonnegative weighted electrical routes; no special heuristic is
+needed. Binary-heap Dijkstra-style search is roughly O((V+E) log
+V).</td>
+<td>Optimal for one route in the current residual graph; sequential
+greedy allocation is not globally optimal.</td>
+</tr>
+<tr class="even">
+<td>A*</td>
+<td>Road travel has a destination and a geographic lower bound.
+f(n)=g(n)+h(n) prioritizes promising paths.</td>
+<td>Optimality depends on nonnegative costs and a valid heuristic.
+Worst-case work can still be large.</td>
+</tr>
+<tr class="odd">
+<td>Genetic algorithm</td>
+<td>Job permutations grow factorially. Population search explores
+competing orders without enumerating all n! permutations.</td>
+<td>Heuristic, not a proof of optimum. On tiny cases an exhaustive
+search can be simpler and stronger. Compare against baselines.</td>
+</tr>
+<tr class="even">
+<td>CSP</td>
+<td>Feasibility is central: each slot must meet the shedding band while
+respecting daily caps and consecutive-cut limits. MRV and forward
+checking reduce wasted branching.</td>
+<td>Backtracking is exponential in the worst case. The solver has a
+search budget; “not found” does not prove mathematical
+infeasibility.</td>
+</tr>
+<tr class="odd">
+<td>Simulated annealing</td>
+<td>Improves a feasible schedule by allowing some worse moves early,
+then cooling. Useful for escaping local minima in fairness/switching
+tradeoffs.</td>
+<td>Stochastic heuristic; better combined energy does not guarantee
+every individual metric improves.</td>
+</tr>
+<tr class="even">
+<td>Minimax + alpha-beta</td>
+<td>Suitable for a bounded adversary/planner thought experiment. Pruning
+preserves the same search value for the same game tree and
+evaluation.</td>
+<td>Hypothetical worst case, not a failure probability forecast. Actual
+pruning benefit depends on move order.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why not one algorithm?</strong> Connectivity, weighted paths,
+job permutations, timetable constraints and adversarial choices are
+different problem structures. Multiple algorithms are justified by these
+roles; adding algorithms merely to increase the count would not improve
+the system.</p>
+<h2 id="equations-and-settings-you-should-know">9. Equations and
+settings you should know</h2>
+<ul>
+<li><strong>UCS route cost:</strong> sum of line lengths plus 1
+km-equivalent for every normally-open line on the path. This is a
+modelling penalty, not money, electrical loss or switching time. The
+implementation applies it to each route using that line.</li>
+<li><strong>A* heuristic:</strong> straight-line distance / 50 km/h × 60
+minutes. Model road edges use a 1.25 detour factor and 30 km/h. The
+heuristic is a lower bound under these assumptions.</li>
+<li><strong>Crew objective:</strong> sum over faults of
+<code>(priority-weighted dependent MW × completion minutes)</code>.
+Lower is better. This differs from minimizing the makespan, which is the
+latest crew finish time.</li>
+<li><strong>Priority weights:</strong> hospitals 10, industrial 3,
+markets 2, residential 1. These are explicit policy choices, not learned
+values.</li>
+<li><strong>GA defaults:</strong> population 60, 80 generations,
+tournament size 3, crossover probability 0.9, mutation probability 0.25,
+two elites.</li>
+<li><strong>Shedding horizon:</strong> 12 slots × 2 hours. Default
+consecutive-cut cap is 2 slots (4 hours); the search can relax it to 3
+or 4 slots. Daily caps can also relax. The replay reports what was
+used.</li>
+<li><strong>Fairness:</strong> Jain =
+<code>(sum x)^2 / (n × sum x²)</code>. Here x is cut-slot count divided
+by the priority-class tolerance: 0.6 industrial, 0.8 market, 1.0
+residential. Therefore 1.0 means equal normalized burden, not
+necessarily equal cut hours.</li>
+<li><strong>Annealing energy:</strong>
+<code>10 × (1 − Jain) + 0.02 × breaker operations</code>. Initial
+temperature 1.0; cooling factor 0.995; 6,000 attempts. Invalid neighbors
+are rejected.</li>
+<li><strong>Breaker operations:</strong> initial cut-set size plus
+symmetric differences between consecutive slots. The existing metric
+does not count a final end-of-day reconnection.</li>
+<li><strong>Stress resilience:</strong> fraction of currently served
+weighted load surviving additional worst-case loss under the simplified
+evaluation. It is not a real-world reliability percentage.</li>
+</ul>
+<h2 id="honest-limitations-and-how-to-explain-them">10. Honest
+limitations and how to explain them</h2>
+<p><strong>Electrical model:</strong> This is whole-zone path
+allocation. It does not solve AC/DC power flow, voltage limits, reactive
+power, losses, protection coordination or radiality. Source and line MW
+caps are checked for restoration routes, but transformer thermal limits
+are not separately modelled.</p>
+<p><strong>Timetable:</strong> The CSP is aggregate-MW feasible under
+its constraints. It does not reroute and validate every energized zone
+against every line in each time slot. A proposed cut therefore appears
+as an overlay while the map’s numeric MW remains the restoration
+reference. Do not claim the timetable is ready for field operation.
+Per-slot capacity-constrained routing is a strong next extension.</p>
+<p><strong>Stress score:</strong> The original minimax evaluator checks
+connectivity and source capacity but ignores line capacities. The
+demonstration’s hypothetical frames separately compute capacity-checked
+allocations; these MW figures can differ from the simplified minimax
+score. This discrepancy is explicitly disclosed.</p>
+<p><strong>Repair plan:</strong> Crew completion times are predicted.
+Showing a planned visit does not clear the fault or simulate the
+post-repair network. Repair completion followed by rerouting would be
+another useful extension.</p>
+<p><strong>Critical loads:</strong> Hospitals are prioritized and
+excluded from planned voluntary cuts. This cannot guarantee hospital
+power when faults isolate them or available supply is inadequate.</p>
+<p><strong>Data and scope:</strong> This is a small illustrative network
+with estimated inputs, static travel times and fixed repair durations.
+No live telemetry, real switches or dispatch systems are connected. The
+replay is a decision-level explanation, not an
+instruction-by-instruction execution trace.</p>
+<h2 id="likely-viva-questions">11. Likely viva questions</h2>
+<p><strong>What is the difference between load shedding and
+isolation?</strong> Shedding intentionally reduces connected demand to
+match supply. Isolation means a fault has removed every usable path; a
+timetable cannot repair that path.</p>
+<p><strong>Why does a hospital get served before a residential
+zone?</strong> Priority ordering reserves capacity for more critical
+services first. This is a policy encoded in the model.</p>
+<p><strong>Why can BFS return a different route from UCS?</strong> BFS
+counts edges equally; UCS sums their weighted costs.</p>
+<p><strong>What makes the A* heuristic admissible here?</strong>
+Straight-line travel at 50 km/h cannot exceed the model’s longer road
+travel at 30 km/h. That argument must be revisited if the road data or
+speed assumptions change.</p>
+<p><strong>Why use a GA when there are few faults?</strong> It
+demonstrates a method applicable to larger permutation spaces. For a
+handful of faults, exhaustive enumeration is a valid alternative and
+could establish an optimum for comparison.</p>
+<p><strong>Is the GA guaranteed to beat nearest-first?</strong>
+No. Compare the measured scores; a heuristic can tie or lose to a
+baseline.</p>
+<p><strong>Why CSP before annealing?</strong> CSP first finds a feasible
+timetable; annealing then tries feasible changes to improve its
+objective.</p>
+<p><strong>Can fairness get worse after annealing?</strong> Yes, an
+improvement in switching operations may compensate in the combined
+objective. Check both metrics and the combined energy.</p>
+<p><strong>Does pruning change the minimax answer?</strong> With the
+same game tree, evaluation and depth, alpha-beta preserves the value.
+Equal-valued action choices can differ with ordering.</p>
+<p><strong>Why does the map use a schematic?</strong> To separate labels
+and reveal electrical relationships. Algorithm costs still use the
+geographic model coordinates; the screen layout changes no inputs.</p>
+<p><strong>Does Back rerun the algorithms?</strong> No. It selects an
+independent snapshot, so the explanation and values are restored
+together.</p>
+<p><strong>What does MW versus MWh mean?</strong> MW is instantaneous
+power demand or allocation. MWh is energy: a 10 MW cut lasting two hours
+leaves 20 MWh unserved.</p>
+<p><strong>What would make this production-ready?</strong> Validated
+network data, physical power-flow and protection constraints, per-slot
+routing, telemetry, contingency validation, operational approvals and
+much stronger testing. These are future engineering requirements, not
+current features.</p>
+<h2 id="rehearsal-and-troubleshooting">12. Rehearsal and
+troubleshooting</h2>
+<ol type="1">
+<li>Install dependencies and run the project before class, then test it
+offline.</li>
+<li>Keep seed 42, rehearse Scenario 1, and know how to jump directly to
+each stage.</li>
+<li>Prepare Scenario 2 for isolation and Scenario 3 for capacity
+shortage.</li>
+<li>Read one source, one line and one hospital card aloud. Explain units
+correctly.</li>
+<li>Keep inactive ties hidden until asked about redundancy.</li>
+<li>If the window is crowded, hide Side panel, maximize, or return from
+enlarged-text mode.</li>
+<li>If Python cannot find <code>src</code>, confirm the whole ZIP was
+extracted and launch the root <code>gui.py</code>.</li>
+<li>If no display is available (e.g. a headless server), run the
+command-line application or view the guide; Tk needs a desktop
+display.</li>
+<li>Do not interpret a failed CSP search as proof of infeasibility;
+mention search limits and relaxations.</li>
+<li>End with: “This project makes the decision process inspectable; its
+main next step is validating each proposed schedule against a richer
+physical grid model.”</li>
+</ol>
+<h2 id="code-map-and-verification">13. Code map and verification</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gui.py</code></td>
+<td>Desktop entry point</td>
+</tr>
+<tr class="even">
+<td><code>main.py</code></td>
+<td>Original command-line entry point</td>
+</tr>
+<tr class="odd">
+<td><code>src/pipeline.py</code></td>
+<td>Runs all decision services</td>
+</tr>
+<tr class="even">
+<td><code>src/gui/demo_tab.py</code></td>
+<td>Playback, stage navigation, inspector, export</td>
+</tr>
+<tr class="odd">
+<td><code>src/gui/demo_trace.py</code></td>
+<td>Reversible decision snapshots</td>
+</tr>
+<tr class="even">
+<td><code>src/gui/demo_map.py</code></td>
+<td>Schematic symbols, lines and MW labels</td>
+</tr>
+<tr class="odd">
+<td><code>src/services/</code></td>
+<td>Fault, restoration, crew, shedding and stress logic</td>
+</tr>
+<tr class="even">
+<td><code>src/algorithms/</code></td>
+<td>Reusable search and optimization implementations</td>
+</tr>
+<tr class="odd">
+<td><code>tests/test_replay.py</code></td>
+<td>Replay equivalence, frame isolation, capacity and fault
+regressions</td>
+</tr>
+</tbody>
+</table>
+<p>Run all tests from the project root with
+<code>python -m unittest discover -s tests</code>. Some Tk tests skip
+when no display is available. See <code>docs/VALIDATION.md</code> for
+the checks performed on this delivered version.</p>
+</body>
+</html>
