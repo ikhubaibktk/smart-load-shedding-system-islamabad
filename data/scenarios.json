@@ -1,0 +1,79 @@
+[
+ {
+  "id": 1,
+  "name": "Feeder cable fault: Sangjani - Zero Point circuit",
+  "description": "The 132 kV circuit from Sangjani Grid Station to the Zero Point GSS trips, cutting PIMS, F-6 and the F-7 market off their normal feed.",
+  "failed_lines": [
+   "F2"
+  ],
+  "failed_nodes": [],
+  "source_derate": {},
+  "crews": [
+   "D1",
+   "D2"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Transformer failure at Chaklala GSS",
+  "description": "The power transformer at Chaklala GSS burns out; CMH has a backup feeder but Bahria Town has none and waits for repair.",
+  "failed_lines": [],
+  "failed_nodes": [
+   "T5"
+  ],
+  "source_derate": {},
+  "crews": [
+   "D1",
+   "D2"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Sangjani Grid Station partial trip",
+  "description": "Sangjani drops from 100 MW to 55 MW after a generation shortfall, so the north-west of the city must share the remaining power.",
+  "failed_lines": [],
+  "failed_nodes": [],
+  "source_derate": {
+   "S1": 55
+  },
+  "crews": [
+   "D1",
+   "D2"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Sangjani Grid Station full outage",
+  "description": "Sangjani goes offline completely; the Islamabad sectors must be fed through tie switches from the Rawat side.",
+  "failed_lines": [],
+  "failed_nodes": [],
+  "source_derate": {
+   "S1": 0
+  },
+  "crews": [
+   "D1",
+   "D2"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Monsoon storm over the Margalla Hills (multiple faults)",
+  "description": "Storm damage trips two feeders, two grid stations and a spur line while Rawat is derated.",
+  "failed_lines": [
+   "F2",
+   "F5",
+   "P1"
+  ],
+  "failed_nodes": [
+   "T3",
+   "T6"
+  ],
+  "source_derate": {
+   "S2": 70
+  },
+  "crews": [
+   "D1",
+   "D2"
+  ]
+ }
+]

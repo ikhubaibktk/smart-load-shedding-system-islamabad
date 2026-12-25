@@ -1,0 +1,475 @@
+{
+ "city": "Islamabad (simplified IESCO model)",
+ "nodes": {
+  "S1": {
+   "name": "Sangjani 220 kV Grid Station",
+   "type": "source",
+   "x": 1.0,
+   "y": 23.94,
+   "capacity_mw": 100
+  },
+  "S2": {
+   "name": "Rawat 500 kV Grid Station",
+   "type": "source",
+   "x": 31.78,
+   "y": 1.0,
+   "capacity_mw": 90
+  },
+  "T1": {
+   "name": "F-11 132 kV GSS",
+   "type": "transformer",
+   "x": 13.67,
+   "y": 22.13
+  },
+  "T2": {
+   "name": "Zero Point 132 kV GSS",
+   "type": "transformer",
+   "x": 20.76,
+   "y": 23.74
+  },
+  "T3": {
+   "name": "I-8 132 kV GSS",
+   "type": "transformer",
+   "x": 22.02,
+   "y": 20.8
+  },
+  "T4": {
+   "name": "Satellite Town 132 kV GSS",
+   "type": "transformer",
+   "x": 22.15,
+   "y": 17.01
+  },
+  "T5": {
+   "name": "Chaklala 132 kV GSS",
+   "type": "transformer",
+   "x": 23.63,
+   "y": 14.34
+  },
+  "T6": {
+   "name": "Old Rawat 132 kV GSS",
+   "type": "transformer",
+   "x": 32.89,
+   "y": 2.11
+  },
+  "Z1": {
+   "name": "PIMS Hospital (G-8)",
+   "type": "zone",
+   "x": 19.77,
+   "y": 24.67,
+   "demand_mw": 6,
+   "priority": 1
+  },
+  "Z2": {
+   "name": "Shifa International Hospital (H-8)",
+   "type": "zone",
+   "x": 21.06,
+   "y": 21.63,
+   "demand_mw": 5,
+   "priority": 1
+  },
+  "Z3": {
+   "name": "CMH Rawalpindi",
+   "type": "zone",
+   "x": 19.21,
+   "y": 11.13,
+   "demand_mw": 6,
+   "priority": 1
+  },
+  "Z4": {
+   "name": "I-9 Industrial Area",
+   "type": "zone",
+   "x": 20.41,
+   "y": 19.64,
+   "demand_mw": 24,
+   "priority": 2
+  },
+  "Z5": {
+   "name": "Rawat Industrial Area (IMSEZ)",
+   "type": "zone",
+   "x": 33.18,
+   "y": 1.07,
+   "demand_mw": 18,
+   "priority": 2
+  },
+  "Z6": {
+   "name": "Jinnah Super Market (F-7)",
+   "type": "zone",
+   "x": 20.12,
+   "y": 26.81,
+   "demand_mw": 13,
+   "priority": 3
+  },
+  "Z7": {
+   "name": "Karachi Company (G-9)",
+   "type": "zone",
+   "x": 18.07,
+   "y": 22.86,
+   "demand_mw": 14,
+   "priority": 3
+  },
+  "Z8": {
+   "name": "Saddar Bazaar (Rawalpindi)",
+   "type": "zone",
+   "x": 19.11,
+   "y": 12.77,
+   "demand_mw": 15,
+   "priority": 3
+  },
+  "Z9": {
+   "name": "F-6 Sector",
+   "type": "zone",
+   "x": 21.73,
+   "y": 27.98,
+   "demand_mw": 13,
+   "priority": 4
+  },
+  "Z10": {
+   "name": "G-11 Sector",
+   "type": "zone",
+   "x": 14.84,
+   "y": 20.52,
+   "demand_mw": 14,
+   "priority": 4
+  },
+  "Z11": {
+   "name": "Satellite Town (Rawalpindi)",
+   "type": "zone",
+   "x": 21.01,
+   "y": 16.94,
+   "demand_mw": 16,
+   "priority": 4
+  },
+  "Z12": {
+   "name": "Bahria Town Phase 4",
+   "type": "zone",
+   "x": 26.95,
+   "y": 7.6,
+   "demand_mw": 20,
+   "priority": 4
+  },
+  "D1": {
+   "name": "IESCO Head Office Depot (G-7/4)",
+   "type": "depot",
+   "x": 21.29,
+   "y": 25.2
+  },
+  "D2": {
+   "name": "Rawalpindi Repair Depot (modelled)",
+   "type": "depot",
+   "x": 22.52,
+   "y": 13.12
+  }
+ },
+ "lines": [
+  {
+   "id": "F1",
+   "from": "S1",
+   "to": "T1",
+   "capacity_mw": 40,
+   "normally_open": false
+  },
+  {
+   "id": "F2",
+   "from": "S1",
+   "to": "T2",
+   "capacity_mw": 55,
+   "normally_open": false
+  },
+  {
+   "id": "F3",
+   "from": "S1",
+   "to": "T3",
+   "capacity_mw": 45,
+   "normally_open": false
+  },
+  {
+   "id": "F4",
+   "from": "S2",
+   "to": "T4",
+   "capacity_mw": 40,
+   "normally_open": false
+  },
+  {
+   "id": "F5",
+   "from": "S2",
+   "to": "T5",
+   "capacity_mw": 40,
+   "normally_open": false
+  },
+  {
+   "id": "F6",
+   "from": "S2",
+   "to": "T6",
+   "capacity_mw": 35,
+   "normally_open": false
+  },
+  {
+   "id": "P1",
+   "from": "T1",
+   "to": "Z10",
+   "capacity_mw": 21,
+   "normally_open": false
+  },
+  {
+   "id": "P2",
+   "from": "T1",
+   "to": "Z7",
+   "capacity_mw": 21,
+   "normally_open": false
+  },
+  {
+   "id": "P3",
+   "from": "T2",
+   "to": "Z1",
+   "capacity_mw": 9,
+   "normally_open": false
+  },
+  {
+   "id": "P4",
+   "from": "T2",
+   "to": "Z6",
+   "capacity_mw": 20,
+   "normally_open": false
+  },
+  {
+   "id": "P5",
+   "from": "T2",
+   "to": "Z9",
+   "capacity_mw": 20,
+   "normally_open": false
+  },
+  {
+   "id": "P6",
+   "from": "T3",
+   "to": "Z2",
+   "capacity_mw": 8,
+   "normally_open": false
+  },
+  {
+   "id": "P7",
+   "from": "T3",
+   "to": "Z4",
+   "capacity_mw": 36,
+   "normally_open": false
+  },
+  {
+   "id": "P8",
+   "from": "T4",
+   "to": "Z11",
+   "capacity_mw": 24,
+   "normally_open": false
+  },
+  {
+   "id": "P9",
+   "from": "T4",
+   "to": "Z8",
+   "capacity_mw": 23,
+   "normally_open": false
+  },
+  {
+   "id": "P10",
+   "from": "T5",
+   "to": "Z3",
+   "capacity_mw": 9,
+   "normally_open": false
+  },
+  {
+   "id": "P11",
+   "from": "T5",
+   "to": "Z12",
+   "capacity_mw": 30,
+   "normally_open": false
+  },
+  {
+   "id": "P12",
+   "from": "T6",
+   "to": "Z5",
+   "capacity_mw": 27,
+   "normally_open": false
+  },
+  {
+   "id": "B1",
+   "from": "T3",
+   "to": "Z1",
+   "capacity_mw": 9,
+   "normally_open": true
+  },
+  {
+   "id": "B2",
+   "from": "T2",
+   "to": "Z2",
+   "capacity_mw": 8,
+   "normally_open": true
+  },
+  {
+   "id": "B3",
+   "from": "T4",
+   "to": "Z3",
+   "capacity_mw": 9,
+   "normally_open": true
+  },
+  {
+   "id": "B4",
+   "from": "T2",
+   "to": "Z4",
+   "capacity_mw": 36,
+   "normally_open": true
+  },
+  {
+   "id": "B5",
+   "from": "T5",
+   "to": "Z5",
+   "capacity_mw": 27,
+   "normally_open": true
+  },
+  {
+   "id": "TL1",
+   "from": "T1",
+   "to": "T2",
+   "capacity_mw": 30,
+   "normally_open": true
+  },
+  {
+   "id": "TL2",
+   "from": "T2",
+   "to": "T4",
+   "capacity_mw": 30,
+   "normally_open": true
+  },
+  {
+   "id": "TL3",
+   "from": "T3",
+   "to": "T4",
+   "capacity_mw": 30,
+   "normally_open": true
+  },
+  {
+   "id": "TL4",
+   "from": "T3",
+   "to": "T5",
+   "capacity_mw": 30,
+   "normally_open": true
+  },
+  {
+   "id": "TL5",
+   "from": "T5",
+   "to": "T6",
+   "capacity_mw": 30,
+   "normally_open": true
+  }
+ ],
+ "extra_roads": [
+  [
+   "D1",
+   "T1"
+  ],
+  [
+   "D1",
+   "T2"
+  ],
+  [
+   "D1",
+   "T3"
+  ],
+  [
+   "D1",
+   "Z1"
+  ],
+  [
+   "D1",
+   "Z6"
+  ],
+  [
+   "D1",
+   "Z9"
+  ],
+  [
+   "D1",
+   "D2"
+  ],
+  [
+   "D2",
+   "T4"
+  ],
+  [
+   "D2",
+   "T5"
+  ],
+  [
+   "D2",
+   "Z8"
+  ],
+  [
+   "D2",
+   "Z3"
+  ],
+  [
+   "D2",
+   "T6"
+  ],
+  [
+   "S1",
+   "D1"
+  ],
+  [
+   "S2",
+   "D2"
+  ],
+  [
+   "S2",
+   "T6"
+  ],
+  [
+   "Z1",
+   "Z2"
+  ],
+  [
+   "Z2",
+   "Z4"
+  ],
+  [
+   "Z6",
+   "Z9"
+  ],
+  [
+   "Z7",
+   "Z10"
+  ],
+  [
+   "Z7",
+   "Z4"
+  ],
+  [
+   "Z8",
+   "Z3"
+  ],
+  [
+   "Z8",
+   "Z11"
+  ],
+  [
+   "Z11",
+   "T5"
+  ],
+  [
+   "Z12",
+   "T6"
+  ],
+  [
+   "Z12",
+   "Z3"
+  ],
+  [
+   "Z5",
+   "Z12"
+  ],
+  [
+   "T2",
+   "T3"
+  ],
+  [
+   "T4",
+   "T5"
+  ]
+ ]
+}
