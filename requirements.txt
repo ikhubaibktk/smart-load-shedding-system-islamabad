@@ -1,0 +1,1 @@
+matplotlib>=3.5   # the only external package: plots (--plot) and the desktop GUI (tkinter ships with Python)

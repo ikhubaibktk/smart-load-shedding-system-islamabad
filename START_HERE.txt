@@ -1,0 +1,15 @@
+GRID / IQ — Demonstration edition
+
+1. Extract the entire ZIP.
+2. Open docs/DEMONSTRATION_GUIDE.html in your browser.
+3. Open a terminal in this folder and run:
+
+   python -m pip install -r requirements.txt
+   python gui.py
+
+On Windows you may use py instead of python.
+Python 3.10+ and Tk support are recommended.
+
+The first scenario loads automatically. Use Next, Back and Jump to stage.
+Enable Side panel to change scenarios, then run the analysis.
+The guide contains the complete presentation script and viva preparation.
